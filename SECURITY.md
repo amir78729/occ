@@ -7,8 +7,6 @@ Report vulnerabilities privately by email to
 `[occ security]`. If the repository's *Security* tab has a "Report a vulnerability" button, you can use GitHub's
 private vulnerability reporting instead. Don't open a public issue.
 
-You can expect an acknowledgement within 7 days.
-
 Include:
 
 - the `occ --version` output;
