@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - `occ validate`:
@@ -23,3 +25,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Global (`$XDG_CONFIG_HOME/opencode` or `~/.config/opencode`) and project (`--target`) configs.
 - A bundled, pinned OpenCode schema (sha256 `1372b0293daf…`, fetched 2026-12-19), plus
   `schema/provider.schema.json` for editor autocomplete.
+
+[Unreleased]: https://github.com/amir78729/occ/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/amir78729/occ/releases/tag/v0.1.0
