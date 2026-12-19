@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, relative, sep } from "node:path";
 
@@ -31,10 +32,21 @@ export interface Diagnostic {
   message: string;
 }
 
+function realCwd(cwd: string): string {
+  try {
+    // Native realpath expands Windows 8.3 short names, matching the realpath'd files we report.
+    return realpathSync.native(cwd);
+  } catch {
+    return cwd;
+  }
+}
+
 /** Path relative to cwd when inside it, `~/…` when inside home, otherwise absolute. */
 export function displayPath(file: string, cwd = process.cwd()): string {
-  const fromCwd = relative(cwd, file);
-  if (fromCwd && !fromCwd.startsWith("..") && !isAbsolute(fromCwd)) return fromCwd;
+  for (const base of new Set([cwd, realCwd(cwd)])) {
+    const fromCwd = relative(base, file);
+    if (fromCwd && !fromCwd.startsWith("..") && !isAbsolute(fromCwd)) return fromCwd;
+  }
   const home = homedir();
   if (file === home) return "~";
   if (file.startsWith(home + sep)) return `~${sep}${file.slice(home.length + 1)}`;

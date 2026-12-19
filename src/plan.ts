@@ -68,6 +68,12 @@ export function buildPlan(
 
   const changed = text !== original;
   const label = displayPath(target.requestedPath);
-  const diff = changed ? createTwoFilesPatch(label, `${label} (planned)`, original, text).replace(/^=+\r?\n/, "") : "";
+  // jsdiff quotes and escapes names containing backslashes (Windows paths); write the header lines ourselves.
+  const diff = changed
+    ? createTwoFilesPatch("old", "new", original, text).replace(
+        /^=+\r?\n--- old\r?\n\+\+\+ new\r?\n/,
+        `--- ${label}\n+++ ${label} (planned)\n`,
+      )
+    : "";
   return { entries, newText: text, changed, diff };
 }
