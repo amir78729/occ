@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenCode provider (opencode-config source file)",
+  "$ref": "#/$defs/Config.ProviderEncoded",
+  "$defs": {
+    "Config.Model.Capabilities": {
+      "type": "object",
+      "properties": {
+        "tools": {
+          "type": "boolean"
+        },
+        "freeform": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tool.FreeformFormat"
+          }
+        },
+        "input": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "temperature": {
+          "type": "boolean"
+        },
+        "reasoning": {
+          "$ref": "#/$defs/Config.Model.Reasoning"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Config.Model.CostEncoded": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "context"
+              ]
+            },
+            "size": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "$ref": "#/$defs/Money.USDPerMillionTokens"
+        },
+        "output": {
+          "$ref": "#/$defs/Money.USDPerMillionTokens"
+        },
+        "cache": {
+          "type": "object",
+          "properties": {
+            "read": {
+              "$ref": "#/$defs/Money.USDPerMillionTokens"
+            },
+            "write": {
+              "$ref": "#/$defs/Money.USDPerMillionTokens"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input",
+        "output"
+      ],
+      "additionalProperties": false
+    },
+    "Config.Model.Reasoning": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "enum": [
+                false
+              ]
+            }
+          },
+          "required": [
+            "supported"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "toggle": {
+              "type": "boolean"
+            },
+            "effort": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "budget": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "supported"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Config.Model.Settings": {
+      "type": "object",
+      "properties": {
+        "compaction": {
+          "$ref": "#/$defs/Provider.Compaction"
+        },
+        "cache": {
+          "$ref": "#/$defs/Provider.Cache"
+        },
+        "encoding": {
+          "$ref": "#/$defs/Provider.Encoding"
+        }
+      },
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Config.Model.VariantSettings": {
+      "type": "object",
+      "properties": {
+        "compaction": {
+          "$ref": "#/$defs/Provider.Compaction"
+        },
+        "encoding": {
+          "$ref": "#/$defs/Provider.Encoding"
+        }
+      },
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Config.ModelEncoded": {
+      "type": "object",
+      "properties": {
+        "modelID": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/Model.Type"
+        },
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "releaseDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "description": "Release date as YYYY-MM-DD or YYYY-MM"
+        },
+        "compatibility": {
+          "$ref": "#/$defs/Model.Compatibility"
+        },
+        "package": {
+          "type": "string"
+        },
+        "realtime": {
+          "$ref": "#/$defs/Model.Realtime"
+        },
+        "settings": {
+          "$ref": "#/$defs/Config.Model.Settings"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": "object"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/Config.Model.Capabilities"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "settings": {
+                "$ref": "#/$defs/Config.Model.VariantSettings"
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "body": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Config.Model.CostEncoded"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Config.Model.CostEncoded"
+              }
+            }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "input": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "output": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Config.Provider.DiscoveryFormat": {
+      "type": "string",
+      "enum": [
+        "openai",
+        "openrouter",
+        "litellm"
+      ],
+      "description": "How to read the gateway's model list: `openai` reads model IDs, `openrouter` also limits, modalities, tool and reasoning support and prices, `litellm` reads LiteLLM's `/v1/model/info`."
+    },
+    "Config.Provider.Settings": {
+      "type": "object",
+      "properties": {
+        "timeout": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean",
+              "enum": [
+                false
+              ]
+            }
+          ]
+        },
+        "headerTimeout": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean",
+              "enum": [
+                false
+              ]
+            }
+          ]
+        },
+        "chunkTimeout": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean",
+              "enum": [
+                false
+              ]
+            }
+          ]
+        },
+        "compaction": {
+          "$ref": "#/$defs/Provider.Compaction"
+        },
+        "cache": {
+          "$ref": "#/$defs/Provider.Cache"
+        },
+        "transport": {
+          "$ref": "#/$defs/Provider.Transport"
+        },
+        "encoding": {
+          "$ref": "#/$defs/Provider.Encoding"
+        },
+        "tls": {
+          "$ref": "#/$defs/Provider.Tls"
+        }
+      },
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Config.ProviderEncoded": {
+      "type": "object",
+      "properties": {
+        "canonical": {
+          "$ref": "#/$defs/Provider.ID"
+        },
+        "name": {
+          "type": "string"
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package": {
+          "type": "string"
+        },
+        "compatibility": {
+          "$ref": "#/$defs/Provider.Compatibility"
+        },
+        "settings": {
+          "$ref": "#/$defs/Config.Provider.Settings"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": "object"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "discovery": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "$ref": "#/$defs/Config.Provider.DiscoveryFormat"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^\\/(?![/\\\\])[^\\\\\\s]*$",
+              "description": "The model list's URL path on the host of `settings.baseURL`, such as `/v1/models`. It isn't appended to the base URL's path. Defaults to the base URL's path plus `/models`, or for `litellm` that path without a trailing `/v1` plus `/v1/model/info`."
+            }
+          },
+          "required": [
+            "format"
+          ],
+          "additionalProperties": false
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Config.ModelEncoded"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Model.CacheFormat": {
+      "type": "string",
+      "enum": [
+        "anthropic",
+        "alibaba"
+      ]
+    },
+    "Model.Compatibility": {
+      "type": "object",
+      "properties": {
+        "reasoningField": {
+          "$ref": "#/$defs/Model.ReasoningField"
+        },
+        "requireReasoning": {
+          "type": "boolean"
+        },
+        "maxTokensField": {
+          "$ref": "#/$defs/Model.MaxTokensField"
+        },
+        "requireFinishReason": {
+          "type": "boolean"
+        },
+        "requireAssistantAfterTool": {
+          "type": "boolean"
+        },
+        "supportsPromptCacheKey": {
+          "type": "boolean"
+        },
+        "streamUsage": {
+          "type": "boolean"
+        },
+        "cacheFormat": {
+          "$ref": "#/$defs/Model.CacheFormat"
+        },
+        "requireSignature": {
+          "type": "boolean"
+        },
+        "supportsThinkingBlockBinding": {
+          "type": "boolean"
+        },
+        "supportsEffortUpdates": {
+          "type": "boolean"
+        },
+        "supportsSystemUpdates": {
+          "type": "boolean"
+        },
+        "mediaInput": {
+          "$ref": "#/$defs/Model.MediaInput"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Model.MaxTokensField": {
+      "type": "string",
+      "enum": [
+        "max_completion_tokens",
+        "max_tokens"
+      ]
+    },
+    "Model.MediaInput": {
+      "type": "string",
+      "enum": [
+        "assets",
+        "state",
+        "root"
+      ]
+    },
+    "Model.Realtime": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string"
+        },
+        "transports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "webrtc",
+              "websocket"
+            ]
+          }
+        },
+        "auth": {
+          "$ref": "#/$defs/Model.RealtimeAuth"
+        }
+      },
+      "required": [
+        "protocol"
+      ],
+      "additionalProperties": false
+    },
+    "Model.RealtimeAuth": {
+      "type": "string",
+      "enum": [
+        "ephemeral",
+        "none",
+        "direct"
+      ]
+    },
+    "Model.ReasoningField": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "reasoning",
+            "reasoning_content",
+            "reasoning_text"
+          ]
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Model.Type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "chat",
+            "decision",
+            "image",
+            "video",
+            "realtime",
+            "embedding",
+            "transcription",
+            "speech"
+          ]
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Money.USDPerMillionTokens": {
+      "type": "number"
+    },
+    "Provider.Cache": {
+      "type": "object",
+      "properties": {
+        "ttl": {
+          "$ref": "#/$defs/Provider.CacheTTL"
+        },
+        "warming": {
+          "$ref": "#/$defs/Provider.CacheWarming"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Provider.CacheTTL": {
+      "type": "string",
+      "pattern": "^[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[Ee][+-]?\\d+)?(?:ms|s|m|h|d)$"
+    },
+    "Provider.CacheWarming": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "interval": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "auto"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "duration": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Provider.Compaction": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "summary"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "native"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Provider.Compatibility": {
+      "type": "object",
+      "properties": {
+        "reasoningField": {
+          "$ref": "#/$defs/Model.ReasoningField"
+        },
+        "requireReasoning": {
+          "type": "boolean"
+        },
+        "maxTokensField": {
+          "$ref": "#/$defs/Model.MaxTokensField"
+        },
+        "requireFinishReason": {
+          "type": "boolean"
+        },
+        "requireAssistantAfterTool": {
+          "type": "boolean"
+        },
+        "supportsPromptCacheKey": {
+          "type": "boolean"
+        },
+        "streamUsage": {
+          "type": "boolean"
+        },
+        "cacheFormat": {
+          "$ref": "#/$defs/Model.CacheFormat"
+        },
+        "requireSignature": {
+          "type": "boolean"
+        },
+        "mediaInput": {
+          "$ref": "#/$defs/Model.MediaInput"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Provider.Encoding": {
+      "type": "string",
+      "enum": [
+        "zstd",
+        "gzip",
+        "none"
+      ]
+    },
+    "Provider.ID": {
+      "type": "string"
+    },
+    "Provider.Tls": {
+      "type": "object",
+      "properties": {
+        "cert": {
+          "type": "string",
+          "description": "PEM client certificate, usually `{file:/path/to/client.pem}`"
+        },
+        "key": {
+          "type": "string",
+          "description": "PEM private key, usually `{file:/path/to/client.key}`"
+        },
+        "passphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cert",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "Provider.Transport": {
+      "type": "string",
+      "enum": [
+        "http",
+        "websocket"
+      ]
+    },
+    "Tool.FreeformFormat": {
+      "type": "string",
+      "enum": [
+        "text",
+        "regex",
+        "lark"
+      ]
+    }
+  }
+}

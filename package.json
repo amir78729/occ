@@ -1,0 +1,49 @@
+{
+  "name": "opencode-config",
+  "version": "0.1.0",
+  "description": "Manage OpenCode config as one file per provider: validate, preview, apply and import.",
+  "keywords": [
+    "opencode",
+    "config",
+    "cli",
+    "providers",
+    "jsonc"
+  ],
+  "license": "MIT",
+  "author": "Amirhossein Alibakhshi <amirhosseinalibakhshi@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amir78729/occ.git"
+  },
+  "bugs": "https://github.com/amir78729/occ/issues",
+  "homepage": "https://github.com/amir78729/occ#readme",
+  "type": "module",
+  "bin": {
+    "occ": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "biome check . && tsc --noEmit",
+    "test": "npm run build && node --test \"test/**/*.test.ts\"",
+    "schema:update": "node scripts/update-schema.ts",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "diff": "^9.0.0",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

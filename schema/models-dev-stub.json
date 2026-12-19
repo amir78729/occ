@@ -1,0 +1,8 @@
+{
+  "$id": "https://models.dev/model-schema.json",
+  "$defs": {
+    "Model": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  // Acme gateway
+  "name": "Acme",
+  "env": ["ACME_API_KEY"],
+  "package": "@opencode/ai/providers/openai-compatible",
+  "settings": {
+    "baseURL": "https://llm.acme.example/v1",
+    "apiKey": "{env:ACME_API_KEY}",
+  },
+  "models": {
+    "qwen3-coder": { "name": "Qwen 3 Coder", "limit": { "context": 128000, "output": 16000 } },
+  },
+}
