@@ -2,8 +2,12 @@
 
 ## Reporting a vulnerability
 
-Report vulnerabilities privately through GitHub's **private vulnerability reporting** (the "Report a vulnerability"
-button on this repository's *Security* tab). Don't open a public issue.
+Report vulnerabilities privately by email to
+[amirhosseinalibakhshi@gmail.com](mailto:amirhosseinalibakhshi@gmail.com), with a subject starting with
+`[occ security]`. If the repository's *Security* tab has a "Report a vulnerability" button, you can use GitHub's
+private vulnerability reporting instead. Don't open a public issue.
+
+You can expect an acknowledgement within 7 days.
 
 Include:
 
